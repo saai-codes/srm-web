@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRM MASALE – Premium Indian Spices & Mirchi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital@0;1&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --red: #C0392B;
+    --red-dark: #922B21;
+    --red-deep: #641E16;
+    --brown: #4E342E;
+    --brown-dark: #3E2723;
+    --brown-light: #6D4C41;
+    --spice: #D4850A;
+    --spice-light: #F0A500;
+    --cream: #FDF6EC;
+    --cream-dark: #F5E6C8;
+    --off-white: #FEFAF4;
+    --text-dark: #1C0F0A;
+    --text-mid: #4A2C2A;
+    --text-light: #8D6155;
+    --gold: #C9922A;
+    --gold-light: #E8B84B;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(28, 15, 10, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(192,57,43,0.3);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    transition: all 0.3s ease;
+  }
+  nav.scrolled { height: 60px; background: rgba(28, 15, 10, 0.98); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--red), var(--spice));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .nav-logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .nav-logo-text strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: #fff; letter-spacing: 1px;
+  }
+  .nav-logo-text span {
+    font-size: 0.6rem; color: var(--spice-light);
+    letter-spacing: 3px; text-transform: uppercase; margin-top: 2px;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: rgba(255,255,255,0.8);
+    font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase;
+    font-weight: 600; position: relative; transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+    background: var(--spice-light); transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--spice-light); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--red) !important;
+    color: #fff !important;
+    padding: 8px 18px !important;
+    border-radius: 25px !important;
+    font-size: 0.75rem !important;
+    transition: background 0.3s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--red-dark) !important; transform: translateY(-1px); }
+  .nav-cta::after { display: none !important; }
+
+  .nav-burger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    padding: 5px; background: none; border: none;
+  }
+  .nav-burger span {
+    display: block; width: 24px; height: 2px;
+    background: #fff; transition: all 0.3s;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+    background: var(--brown-dark);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1600&q=80');
+    background-size: cover; background-position: center;
+    filter: brightness(0.35) saturate(1.4);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(100,30,22,0.85) 0%,
+      rgba(28,15,10,0.6) 50%,
+      rgba(78,52,46,0.7) 100%
+    );
+  }
+  .hero-grain {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto; padding: 120px 5% 80px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(192,57,43,0.25);
+    border: 1px solid rgba(192,57,43,0.5);
+    color: var(--spice-light);
+    padding: 6px 16px; border-radius: 25px;
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeInDown 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 900; color: #fff; line-height: 1.1;
+    animation: fadeInUp 0.9s ease 0.1s both;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--spice-light);
+    display: block;
+  }
+
+  .hero-tagline {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.1rem; color: rgba(255,255,255,0.7);
+    font-style: italic; margin: 1.5rem 0;
+    animation: fadeInUp 1s ease 0.2s both;
+    border-left: 3px solid var(--red); padding-left: 1rem;
+  }
+
+  .hero-desc {
+    font-size: 0.9rem; color: rgba(255,255,255,0.6);
+    line-height: 1.8; margin-bottom: 2rem;
+    animation: fadeInUp 1s ease 0.3s both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeInUp 1s ease 0.4s both;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 4px;
+    font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase;
+    font-weight: 700; text-decoration: none; cursor: pointer; border: none;
+    transition: all 0.3s ease;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(192,57,43,0.5);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(192,57,43,0.6);
+  }
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.4);
+  }
+  .btn-outline:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.8);
+    transform: translateY(-3px);
+  }
+
+  .hero-stats {
+    display: flex; gap: 2rem;
+    animation: fadeInUp 1s ease 0.5s both;
+    margin-top: 3rem;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; color: var(--spice-light);
+  }
+  .hero-stat span { font-size: 0.72rem; color: rgba(255,255,255,0.55); letter-spacing: 1px; }
+
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeInRight 1s ease 0.3s both;
+  }
+  .hero-circle {
+    width: 400px; height: 400px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(192,57,43,0.3), rgba(212,133,10,0.2));
+    border: 2px solid rgba(192,57,43,0.3);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: rotateSlow 20s linear infinite;
+  }
+  .hero-circle::before {
+    content: '';
+    position: absolute; inset: 20px; border-radius: 50%;
+    border: 1px dashed rgba(212,133,10,0.3);
+  }
+  .hero-circle-inner {
+    width: 300px; height: 300px; border-radius: 50%;
+    overflow: hidden; border: 4px solid rgba(192,57,43,0.5);
+    box-shadow: 0 0 60px rgba(192,57,43,0.4);
+    animation: rotateSlow 20s linear reverse infinite;
+  }
+  .hero-circle-inner img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: saturate(1.4) brightness(0.9);
+  }
+  .hero-dot {
+    position: absolute; width: 14px; height: 14px;
+    background: var(--spice-light); border-radius: 50%;
+    box-shadow: 0 0 15px var(--spice-light);
+  }
+  .hero-dot:nth-child(1) { top: 30px; left: 50%; }
+  .hero-dot:nth-child(2) { top: 50%; right: 10px; }
+  .hero-dot:nth-child(3) { bottom: 30px; left: 40%; }
+
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.4); font-size: 0.65rem; letter-spacing: 2px;
+    text-transform: uppercase; z-index: 2;
+    animation: float 2s ease-in-out infinite;
+  }
+  .hero-scroll-bar {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.4));
+  }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 100px 5%; }
+
+  .section-label {
+    display: inline-block;
+    font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--red); font-weight: 700;
+    margin-bottom: 0.75rem;
+    position: relative; padding-left: 40px;
+  }
+  .section-label::before {
+    content: '';
+    position: absolute; left: 0; top: 50%;
+    width: 30px; height: 2px; background: var(--red);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; color: var(--text-dark);
+    line-height: 1.15; margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--red); }
+
+  .section-desc {
+    font-size: 0.95rem; color: var(--text-light);
+    line-height: 1.9; max-width: 600px;
+  }
+
+  .section-header {
+    margin-bottom: 4rem;
+  }
+
+  /* ─── STRIP ─── */
+  .strip {
+    background: linear-gradient(135deg, var(--red-deep), var(--brown-dark));
+    padding: 20px 5%;
+    display: flex; gap: 3rem;
+    overflow: hidden; position: relative;
+  }
+  .strip-item {
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.7); font-size: 0.78rem;
+    letter-spacing: 1px; white-space: nowrap; flex-shrink: 0;
+  }
+  .strip-item i { color: var(--spice-light); font-size: 1rem; }
+
+  /* ─── MIRCHI SECTION ─── */
+  .mirchi-section {
+    background: var(--off-white);
+    position: relative; overflow: hidden;
+  }
+  .mirchi-section::before {
+    content: '🌶';
+    position: absolute; right: -2%; top: 5%;
+    font-size: 20rem; opacity: 0.04;
+    transform: rotate(-20deg);
+    pointer-events: none;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+
+  .product-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(78,52,46,0.08);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+    cursor: pointer;
+  }
+  .product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(192,57,43,0.18);
+  }
+
+  .product-card-img {
+    width: 100%; height: 220px; overflow: hidden;
+    position: relative;
+  }
+  .product-card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease, filter 0.4s ease;
+    filter: saturate(1.1);
+  }
+  .product-card:hover .product-card-img img {
+    transform: scale(1.08);
+    filter: saturate(1.3) brightness(1.05);
+  }
+  .product-card-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(28,15,10,0.5), transparent 60%);
+  }
+
+  .product-badge {
+    position: absolute; top: 14px; right: 14px; z-index: 2;
+    background: var(--red);
+    color: #fff; font-size: 0.6rem; letter-spacing: 1.5px;
+    padding: 4px 10px; border-radius: 20px; text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .product-card-body {
+    padding: 1.5rem;
+  }
+  .product-card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--text-dark); margin-bottom: 0.5rem;
+  }
+  .product-heat {
+    display: flex; align-items: center; gap: 4px;
+    margin-bottom: 0.75rem;
+  }
+  .heat-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--red);
+  }
+  .heat-dot.empty { background: #E0D5CF; }
+  .heat-label { font-size: 0.65rem; color: var(--text-light); margin-left: 6px; letter-spacing: 1px; text-transform: uppercase; }
+
+  .product-card-body p {
+    font-size: 0.85rem; color: var(--text-light); line-height: 1.7;
+  }
+  .product-card-footer {
+    padding: 0 1.5rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .product-card-footer span {
+    font-size: 0.7rem; color: var(--text-light);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .product-card-footer span i { color: var(--spice); }
+  .btn-card {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+    font-weight: 700; color: var(--red); text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+    padding-bottom: 2px;
+  }
+  .btn-card:hover { border-color: var(--red); }
+
+  /* ─── MASALA SECTION ─── */
+  .masala-section {
+    background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+    position: relative; overflow: hidden;
+  }
+  .masala-section::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--red), var(--spice), var(--brown));
+  }
+
+  /* ─── ABOUT SECTION ─── */
+  .about-section {
+    background: var(--brown-dark);
+    position: relative; overflow: hidden;
+  }
+  .about-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=1200&q=60');
+    background-size: cover; background-position: center;
+    opacity: 0.08;
+  }
+  .about-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-main {
+    width: 100%; height: 450px; object-fit: cover;
+    border-radius: 16px;
+    filter: saturate(1.2);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .about-img-accent {
+    position: absolute; bottom: -20px; right: -20px;
+    width: 160px; height: 160px; object-fit: cover;
+    border-radius: 12px;
+    border: 4px solid var(--brown-dark);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+  .about-year-badge {
+    position: absolute; top: 20px; left: -20px;
+    background: var(--red);
+    color: #fff; padding: 16px 20px; border-radius: 12px;
+    text-align: center; line-height: 1;
+    box-shadow: 0 8px 25px rgba(192,57,43,0.5);
+  }
+  .about-year-badge strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.8rem; }
+  .about-year-badge span { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; }
+
+  .about-content .section-label { color: var(--spice-light); }
+  .about-content .section-label::before { background: var(--spice-light); }
+  .about-content .section-title { color: #fff; }
+  .about-content .section-title em { color: var(--spice-light); }
+  .about-content .section-desc { color: rgba(255,255,255,0.65); max-width: 100%; }
+
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .about-feat {
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .about-feat-icon {
+    width: 42px; height: 42px; flex-shrink: 0;
+    background: rgba(192,57,43,0.2);
+    border: 1px solid rgba(192,57,43,0.4);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .about-feat-text h4 { color: #fff; font-size: 0.88rem; margin-bottom: 3px; }
+  .about-feat-text p { color: rgba(255,255,255,0.5); font-size: 0.76rem; line-height: 1.5; }
+
+  /* ─── CONTACT ─── */
+  .contact-section {
+    background: var(--off-white);
+  }
+  .contact-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; align-items: start;
+  }
+
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-dark);
+  }
+  .contact-info p { font-size: 0.88rem; color: var(--text-light); line-height: 1.8; margin-bottom: 2rem; }
+
+  .contact-methods { display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 2.5rem; }
+  .contact-method {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 20px; border-radius: 12px;
+    background: #fff; border: 1px solid rgba(78,52,46,0.1);
+    box-shadow: 0 2px 12px rgba(78,52,46,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none; color: inherit;
+  }
+  .contact-method:hover { transform: translateX(6px); box-shadow: 0 6px 25px rgba(192,57,43,0.12); }
+  .contact-method-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-method-icon.red { background: rgba(192,57,43,0.12); color: var(--red); }
+  .contact-method-icon.green { background: rgba(37,211,102,0.12); color: #25D366; }
+  .contact-method-icon.blue { background: rgba(66,133,244,0.12); color: #4285F4; }
+  .contact-method-text strong { display: block; font-size: 0.78rem; color: var(--text-dark); margin-bottom: 2px; }
+  .contact-method-text span { font-size: 0.82rem; color: var(--text-light); }
+
+  .contact-action-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-call {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: #fff; padding: 12px 24px; border-radius: 8px;
+    font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase;
+    font-weight: 700; text-decoration: none; display: inline-flex;
+    align-items: center; gap: 8px; transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(192,57,43,0.3);
+  }
+  .btn-call:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(192,57,43,0.5); }
+  .btn-wa {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #fff; padding: 12px 24px; border-radius: 8px;
+    font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase;
+    font-weight: 700; text-decoration: none; display: inline-flex;
+    align-items: center; gap: 8px; transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(37,211,102,0.3);
+  }
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,211,102,0.4); }
+
+  .contact-form {
+    background: #fff;
+    border-radius: 20px; padding: 2.5rem;
+    box-shadow: 0 8px 40px rgba(78,52,46,0.1);
+    border: 1px solid rgba(78,52,46,0.08);
+  }
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-dark);
+  }
+  .contact-form p { font-size: 0.82rem; color: var(--text-light); margin-bottom: 2rem; }
+
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label {
+    display: block; font-size: 0.72rem; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--text-mid); font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .form-control {
+    width: 100%; padding: 13px 16px; border-radius: 10px;
+    border: 1.5px solid rgba(78,52,46,0.15);
+    background: var(--cream); font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem; color: var(--text-dark);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+  }
+  .form-control:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 4px rgba(192,57,43,0.1);
+    background: #fff;
+  }
+  textarea.form-control { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .btn-submit {
+    width: 100%; padding: 15px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: #fff; font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700; border: none; cursor: pointer;
+    transition: all 0.3s; box-shadow: 0 4px 20px rgba(192,57,43,0.3);
+  }
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(192,57,43,0.5);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--brown-dark);
+    color: rgba(255,255,255,0.65);
+    padding: 0;
+  }
+  .footer-main {
+    padding: 60px 5% 40px;
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 3rem;
+  }
+  .footer-brand .nav-logo { margin-bottom: 1.2rem; }
+  .footer-brand p { font-size: 0.83rem; line-height: 1.8; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem; }
+
+  .footer-social { display: flex; gap: 10px; flex-wrap: wrap; }
+  .footer-social a {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.6); font-size: 0.85rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .footer-social a:hover { background: var(--red); border-color: var(--red); color: #fff; transform: translateY(-3px); }
+
+  .footer-col h4 {
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--spice-light); font-weight: 700; margin-bottom: 1.2rem;
+    position: relative; padding-bottom: 10px;
+  }
+  .footer-col h4::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 24px; height: 2px; background: var(--red);
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.82rem;
+    transition: color 0.3s, padding-left 0.3s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .footer-col ul li a:hover { color: var(--spice-light); padding-left: 6px; }
+  .footer-col ul li a i { font-size: 0.65rem; color: var(--red); }
+
+  .footer-contact-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    margin-bottom: 12px; font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer-contact-item i { color: var(--spice); font-size: 0.85rem; margin-top: 3px; flex-shrink: 0; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 20px 5%;
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.76rem; color: rgba(255,255,255,0.35); }
+  .footer-bottom span { color: var(--red); }
+
+  /* ─── MOBILE MENU ─── */
+  .mobile-menu {
+    position: fixed; top: 70px; left: 0; right: 0;
+    background: rgba(28,15,10,0.98);
+    padding: 1rem 5%;
+    transform: translateY(-120%);
+    transition: transform 0.3s ease;
+    z-index: 999;
+    display: flex; flex-direction: column; gap: 0.5rem;
+    border-bottom: 1px solid rgba(192,57,43,0.3);
+  }
+  .mobile-menu.open { transform: translateY(0); }
+  .mobile-menu a {
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;
+    padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--spice-light); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeInDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeInRight { from { opacity:0; transform:translateX(50px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes rotateSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes float { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-8px); } }
+
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; text-align: center; }
+    .hero-visual { display: none; }
+    .hero-tagline { text-align: left; }
+    .hero-btns { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .about-inner { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .footer-main { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .nav-burger { display: flex; }
+  }
+  @media (max-width: 600px) {
+    .footer-main { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 1rem; }
+    .about-features { grid-template-columns: 1fr; }
+    section { padding: 70px 5%; }
+  }
+
+  /* ─── WHATSAPP FAB ─── */
+  .fab-wa {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 900;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1.4rem; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    transition: all 0.3s; animation: float 2s ease-in-out infinite;
+  }
+  .fab-wa:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.6); }
+
+  /* ─── SUCCESS MSG ─── */
+  .form-success {
+    display: none; text-align: center; padding: 1.5rem;
+    background: rgba(37,211,102,0.1); border-radius: 10px;
+    border: 1px solid rgba(37,211,102,0.3); color: #128C7E;
+    font-size: 0.9rem; margin-top: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🌶️</div>
+    <div class="nav-logo-text">
+      <strong>SRM MASALE</strong>
+      <span>Premium Spices</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#mirchi">Mirchi</a></li>
+    <li><a href="#masala">Masala</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <button class="nav-burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#mirchi" onclick="closeMenu()">Mirchi</a>
+  <a href="#masala" onclick="closeMenu()">Masala</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#contact" onclick="closeMenu()">Contact Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <i class="fas fa-certificate"></i> Trusted Quality Since 2010
+      </div>
+      <h1 class="hero-title">
+        Premium Indian <em>Spices & Mirchi</em>
+      </h1>
+      <p class="hero-tagline">Authentic Taste of Indian Spices</p>
+      <p class="hero-desc">
+        Sourced directly from India's finest spice farms — Guntur, Kashmir, Karnataka & beyond.
+        Every batch hand-selected for colour, aroma, and pungency.
+      </p>
+      <div class="hero-btns">
+        <a href="#mirchi" class="btn btn-primary"><i class="fas fa-pepper-hot"></i> View Products</a>
+        <a href="#contact" class="btn btn-outline"><i class="fas fa-phone"></i> Contact Us</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>15+</strong>
+          <span>Years Experience</span>
+        </div>
+        <div class="hero-stat">
+          <strong>50+</strong>
+          <span>Products</span>
+        </div>
+        <div class="hero-stat">
+          <strong>5K+</strong>
+          <span>Happy Customers</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-circle">
+        <div class="hero-dot"></div>
+        <div class="hero-dot"></div>
+        <div class="hero-dot"></div>
+        <div class="hero-circle-inner">
+          <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&q=80" alt="Indian Spices">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-bar"></div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item"><i class="fas fa-check-circle"></i> 100% Natural & Pure</div>
+  <div class="strip-item"><i class="fas fa-truck"></i> Pan India Delivery</div>
+  <div class="strip-item"><i class="fas fa-seedling"></i> Farm-Fresh Sourcing</div>
+  <div class="strip-item"><i class="fas fa-award"></i> Premium Quality Guaranteed</div>
+  <div class="strip-item"><i class="fas fa-boxes"></i> Bulk Orders Available</div>
+  <div class="strip-item"><i class="fas fa-check-circle"></i> 100% Natural & Pure</div>
+  <div class="strip-item"><i class="fas fa-truck"></i> Pan India Delivery</div>
+  <div class="strip-item"><i class="fas fa-seedling"></i> Farm-Fresh Sourcing</div>
+</div>
+
+<!-- MIRCHI SECTION -->
+<section class="mirchi-section" id="mirchi">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-header reveal">
+      <span class="section-label">Fresh & Fiery</span>
+      <h2 class="section-title">Our Premium <em>Mirchi</em> Collection</h2>
+      <p class="section-desc">
+        Handpicked Indian chillies renowned for their colour, heat level, and unique flavour profiles.
+        Perfect for home kitchens, restaurants, and food manufacturers.
+      </p>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card reveal">
+        <div class="product-card-img">
+          <img src="images/guntur.jpg" alt="Guntur Mirchi">
+          <span class="product-badge">Bestseller</span>
+        </div>
+        <div class="product-card-body">
+          <h3>Guntur Special Mirchi</h3>
+          <div class="product-heat">
+            <div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot empty"></div>
+            <span class="heat-label">Very Hot</span>
+          </div>
+          <p>Iconic Andhra Pradesh chilli famed for its intense heat and rich red colour. The backbone of South Indian curries and chutneys.</p>
+        </div>
+        <div class="product-card-footer">
+          <span><i class="fas fa-map-marker-alt"></i> Andhra Pradesh</span>
+          <a href="#contact" class="btn-card">Enquire <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-card-img">
+          <img src="images/kashmiri.jfif" alt="Kashmiri Mirch">
+          <span class="product-badge">Premium</span>
+        </div>
+        <div class="product-card-body">
+          <h3>Kashmiri Mirch</h3>
+          <div class="product-heat">
+            <div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot empty"></div><div class="heat-dot empty"></div><div class="heat-dot empty"></div>
+            <span class="heat-label">Mild</span>
+          </div>
+          <p>Celebrated for its deep crimson hue and mild heat, Kashmiri Mirch gives dishes a beautiful colour without overpowering the palate.</p>
+        </div>
+        <div class="product-card-footer">
+          <span><i class="fas fa-map-marker-alt"></i> Jammu & Kashmir</span>
+          <a href="#contact" class="btn-card">Enquire <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-card-img">
+          <img src="images/bedgi.jfif" alt="Bedgi Mirchi">
+          <span class="product-badge">Popular</span>
+        </div>
+        <div class="product-card-body">
+          <h3>Bedgi Mirchi</h3>
+          <div class="product-heat">
+            <div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot empty"></div><div class="heat-dot empty"></div>
+            <span class="heat-label">Medium</span>
+          </div>
+          <p>A Karnataka favourite with wrinkled skin and a gorgeous dark-red colour. Preferred in Goan and Konkan cuisine for its characteristic aroma.</p>
+        </div>
+        <div class="product-card-footer">
+          <span><i class="fas fa-map-marker-alt"></i> Karnataka</span>
+          <a href="#contact" class="btn-card">Enquire <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-card-img">
+          <img src="images/sankeshwari.webp" alt="Shankeshwari Mirchi">
+          <span class="product-badge">Local Pride</span>
+        </div>
+        <div class="product-card-body">
+          <h3>Shankeshwari Mirchi</h3>
+          <div class="product-heat">
+            <div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot"></div>
+            <span class="heat-label">Extra Hot</span>
+          </div>
+          <p>A Maharashtra specialty with exceptional pungency and earthy depth. Prized by spice lovers for its bold, lingering heat and vibrant colour.</p>
+        </div>
+        <div class="product-card-footer">
+          <span><i class="fas fa-map-marker-alt"></i> Maharashtra</span>
+          <a href="#contact" class="btn-card">Enquire <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MASALA SECTION -->
+<section class="masala-section" id="masala">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-header reveal">
+      <span class="section-label">Blended With Tradition</span>
+      <h2 class="section-title">Our Signature <em>Masala</em> Range</h2>
+      <p class="section-desc">
+        Expertly blended masalas crafted from age-old recipes. Each blend delivers a layered depth
+        of flavour that transforms every dish into a culinary experience.
+      </p>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card reveal">
+        <div class="product-card-img">
+          <img src="images/garam_masala.jpg" alt="Garam Masala">
+          <span class="product-badge">Classic</span>
+        </div>
+        <div class="product-card-body">
+          <h3>Garam Masala</h3>
+          <div class="product-heat">
+            <div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot empty"></div><div class="heat-dot empty"></div><div class="heat-dot empty"></div>
+            <span class="heat-label">Warm & Aromatic</span>
+          </div>
+          <p>A harmonious blend of cardamom, cloves, cinnamon, and black pepper. Adds warmth, fragrance, and complexity to curries, dals, and biryanis.</p>
+        </div>
+        <div class="product-card-footer">
+          <span><i class="fas fa-fire-alt"></i> All-Purpose Blend</span>
+          <a href="#contact" class="btn-card">Enquire <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-card-img">
+          <img src="images/kaccha_masala.jpg" alt="Kaccha Masala">
+          <span class="product-badge">Fresh Blend</span>
+        </div>
+        <div class="product-card-body">
+          <h3>Kaccha Masala</h3>
+          <div class="product-heat">
+            <div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot empty"></div><div class="heat-dot empty"></div>
+            <span class="heat-label">Bold Flavour</span>
+          </div>
+          <p>Freshly stone-ground whole spices for the most authentic taste. A raw, rustic blend that delivers unmatched depth to marinades and slow-cooked gravies.</p>
+        </div>
+        <div class="product-card-footer">
+          <span><i class="fas fa-fire-alt"></i> Curry & Gravy Blend</span>
+          <a href="#contact" class="btn-card">Enquire <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-card-img">
+          <img src="images/kala_masala.jpg" alt="Kala Masala">
+          <span class="product-badge">Special</span>
+        </div>
+        <div class="product-card-body">
+          <h3>Kala Masala</h3>
+          <div class="product-heat">
+            <div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot empty"></div>
+            <span class="heat-label">Intense</span>
+          </div>
+          <p>The soul of Maharashtrian cuisine. A slow-roasted, deep-flavoured blend of 25+ spices that elevates mutton, chicken, and vegetable curries.</p>
+        </div>
+        <div class="product-card-footer">
+          <span><i class="fas fa-fire-alt"></i> Maharashtrian Blend</span>
+          <a href="#contact" class="btn-card">Enquire <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-card-img">
+          <img src="images/lal_chutni.jpg" alt="Lal Chutney Masala">
+          <span class="product-badge">Fiery Favourite</span>
+        </div>
+        <div class="product-card-body">
+          <h3>Lal Chutney Masala</h3>
+          <div class="product-heat">
+            <div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot"></div><div class="heat-dot"></div>
+            <span class="heat-label">Fiery Hot</span>
+          </div>
+          <p>A vibrant, tangy-spicy blend crafted for chutneys, street food accompaniments, and chaat. Adds that iconic street-style kick in seconds.</p>
+        </div>
+        <div class="product-card-footer">
+          <span><i class="fas fa-fire-alt"></i> Chutney Blend</span>
+          <a href="#contact" class="btn-card">Enquire <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap reveal">
+      <img class="about-img-main"
+        src="https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=800&q=80"
+        alt="Spice Market">
+      <img class="about-img-accent"
+        src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&q=80"
+        alt="Spice Closeup">
+      <div class="about-year-badge">
+        <strong>15+</strong>
+        <span>Years</span>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">Rooted in Tradition, <em>Committed to Quality</em></h2>
+      <p class="section-desc">
+        At SRM MASALE, we provide high quality Indian spices and premium mirchi sourced from trusted
+        farms across India. Our spices bring authentic taste and aroma to every kitchen — from the home
+        cook to the professional chef.
+      </p>
+      <p class="section-desc" style="margin-top:1rem;">
+        Every batch is carefully processed, cleaned, and packed to preserve the natural oils, colour,
+        and pungency that make Indian spices legendary worldwide.
+      </p>
+      <div class="about-features">
+        <div class="about-feat">
+          <div class="about-feat-icon">🌱</div>
+          <div class="about-feat-text">
+            <h4>Farm Direct</h4>
+            <p>Sourced straight from trusted farms for maximum freshness.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">🏆</div>
+          <div class="about-feat-text">
+            <h4>Premium Grade</h4>
+            <p>Only the finest grade selected in every consignment.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">🚚</div>
+          <div class="about-feat-text">
+            <h4>Pan India Delivery</h4>
+            <p>Fast & safe shipping across all Indian states.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">📦</div>
+          <div class="about-feat-text">
+            <h4>Bulk Orders</h4>
+            <p>Special pricing for wholesale and bulk buyers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Let's Talk <em>Spices</em></h2>
+      <p>Reach out for product enquiries, bulk orders, or simply to learn more about our spice range. We're happy to help!</p>
+
+      <div class="contact-methods">
+        <a href="tel:+919049045499" class="contact-method">
+          <div class="contact-method-icon red"><i class="fas fa-phone"></i></div>
+          <div class="contact-method-text">
+            <strong>Phone</strong>
+            <span>+91 90490 45499</span>
+          </div>
+        </a>
+        <a href="https://wa.me/919049045499" class="contact-method" target="_blank">
+          <div class="contact-method-icon green"><i class="fab fa-whatsapp"></i></div>
+          <div class="contact-method-text">
+            <strong>WhatsApp</strong>
+            <span>Chat with us instantly</span>
+          </div>
+        </a>
+        <a href="mailto:srm.masale@gmail.com" class="contact-method">
+          <div class="contact-method-icon blue"><i class="fas fa-envelope"></i></div>
+          <div class="contact-method-text">
+            <strong>Email</strong>
+            <span>shivsaai2010@gmail.com</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="contact-action-btns">
+        <a href="tel:+919049045499" class="btn-call"><i class="fas fa-phone"></i> Call Now</a>
+        <a href="https://wa.me/919049045499" class="btn-wa" target="_blank"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <section id="contact" class="contact-section">
+  <div class="container">
+
+    <div class="contact-form reveal">
+      <form action="https://formspree.io/f/xgonrlog" method="POST">
+        
+        <h3>Send Us a Message</h3>
+        <p>We typically respond within a few hours.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" name="name" class="form-control" placeholder="Name" required>
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" class="form-control" placeholder="+91 00000 00000" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" class="form-control" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>Product Interest</label>
+          <select name="product" class="form-control" required>
+            <option value="">Select a product…</option>
+            <option>Guntur Special Mirchi</option>
+            <option>Kashmiri Mirch</option>
+            <option>Bedgi Mirchi</option>
+            <option>Shankeshwari Mirchi</option>
+            <option>Garam Masala</option>
+            <option>Kaccha Masala</option>
+            <option>Kala Masala</option>
+            <option>Lal Chutney Masala</option>
+            <option>Bulk / Wholesale Order</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Your Message</label>
+          <textarea name="message" class="form-control" placeholder="Tell us about your requirements..." rows="5" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          <i class="fas fa-paper-plane"></i> &nbsp; Send Message
+        </button>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+    </div>
+  </div>
+</section>  
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="display:inline-flex; margin-bottom:1.2rem;">
+        <div class="nav-logo-icon">🌶️</div>
+        <div class="nav-logo-text">
+          <strong>SRM MASALE</strong>
+          <span>Premium Spices</span>
+        </div>
+      </a>
+      <p>
+        We provide premium quality Indian spices and mirchi sourced directly from trusted farms.
+        Bringing authentic taste and aroma to every kitchen since 2010.
+      </p>
+      <div class="footer-social">
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/+919049045499" title="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+        <li><a href="#mirchi"><i class="fas fa-chevron-right"></i> Mirchi Products</a></li>
+        <li><a href="#masala"><i class="fas fa-chevron-right"></i> Masala Products</a></li>
+        <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#mirchi"><i class="fas fa-chevron-right"></i> Guntur Mirchi</a></li>
+        <li><a href="#mirchi"><i class="fas fa-chevron-right"></i> Kashmiri Mirch</a></li>
+        <li><a href="#mirchi"><i class="fas fa-chevron-right"></i> Bedgi Mirchi</a></li>
+        <li><a href="#masala"><i class="fas fa-chevron-right"></i> Garam Masala</a></li>
+        <li><a href="#masala"><i class="fas fa-chevron-right"></i> Kala Masala</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item">
+        <i class="fas fa-phone"></i>
+        <span>+91 90490 45499</span>
+      </div>
+      <div class="footer-contact-item">
+        <i class="fab fa-whatsapp"></i>
+        <span>+91 90490 45499</span>
+      </div>
+      <div class="footer-contact-item">
+        <i class="fas fa-envelope"></i>
+        <span>shivsaai2010@gmail.com</span>
+      </div>
+      <div class="footer-contact-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Pune, Maharashtra, India</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span>SRM MASALE</span>. All Rights Reserved. Made with ❤️ in India.</p>
+    <p>Premium Indian Spices & Mirchi</p>
+  </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/919876543210" class="fab-wa" target="_blank" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+  // ─── NAV SCROLL ───
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ─── BURGER ───
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMenu() { mobileMenu.classList.remove('open'); }
+
+  // ─── REVEAL ON SCROLL ───
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ─── FORM SUBMIT ───
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    if (!name || !phone) {
+      alert('Please fill in your name and phone number.');
+      return;
+    }
+    document.getElementById('formSuccess').style.display = 'block';
+    document.getElementById('fname').value = '';
+    document.getElementById('fphone').value = '';
+    document.getElementById('femail').value = '';
+    document.getElementById('fproduct').value = '';
+    document.getElementById('fmsg').value = '';
+    setTimeout(() => document.getElementById('formSuccess').style.display = 'none', 5000);
+  }
+
+  // ─── SMOOTH ANCHOR ───
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
